@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Button from './Button';
 import { FLAGSHIP_COHORT } from '../lib/cohort';
+import { IconExternal, IconMail, IconPhone, IconPlace } from './icons';
 
 export const CTA: React.FC = () => {
   useEffect(() => {
@@ -97,24 +98,36 @@ export const CTA: React.FC = () => {
           className="flex flex-col md:flex-row gap-8 justify-center items-center mt-12 pt-8 border-t border-line"
         >
           <div className="text-center md:text-left">
-            <p className="text-mute text-sm"><span className="grayscale opacity-70">📧</span> Email</p>
-            <a href="mailto:dataideaorg@gmail.com" className="text-bright font-semibold link-inline">
+            <p className="text-mute text-sm inline-flex items-center gap-2 justify-center md:justify-start">
+              <IconMail className="h-4 w-4" />
+              Email
+            </p>
+            <a href="mailto:dataideaorg@gmail.com" className="block text-bright font-semibold link-inline">
               dataideaorg@gmail.com
             </a>
           </div>
           <div className="text-center md:text-left">
-            <p className="text-mute text-sm"><span className="grayscale opacity-70">📞</span> Phone</p>
-            <a href="tel:+256701520768" className="text-bright font-semibold link-inline">
+            <p className="text-mute text-sm inline-flex items-center gap-2 justify-center md:justify-start">
+              <IconPhone className="h-4 w-4" />
+              Phone
+            </p>
+            <a href="tel:+256701520768" className="block text-bright font-semibold link-inline">
               +256 701 520768
             </a>
           </div>
           <div className="text-center md:text-left">
-            <p className="text-mute text-sm"><span className="grayscale opacity-70">📍</span> Location</p>
+            <p className="text-mute text-sm inline-flex items-center gap-2 justify-center md:justify-start">
+              <IconPlace className="h-4 w-4" />
+              Location
+            </p>
             <p className="text-bright font-semibold">Kampala, Uganda</p>
           </div>
           <div className="text-center md:text-left">
-            <p className="text-mute text-sm"><span className="grayscale opacity-70">🌐</span> Website</p>
-            <a href="https://dataidea.org" target="_blank" rel="noopener noreferrer" className="text-bright font-semibold link-inline">
+            <p className="text-mute text-sm inline-flex items-center gap-2 justify-center md:justify-start">
+              <IconExternal className="h-4 w-4" />
+              Website
+            </p>
+            <a href="https://dataidea.org" target="_blank" rel="noopener noreferrer" className="block text-bright font-semibold link-inline">
               dataidea.org
             </a>
           </div>

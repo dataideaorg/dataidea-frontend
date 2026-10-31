@@ -177,7 +177,7 @@ export const Footer: React.FC = () => {
         <div className="border-t border-line py-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-mute text-sm">
             <p>© {currentYear} DATAIDEA. All rights reserved.</p>
-            <p className="mt-4 md:mt-0">Made with ❤️ by Juma Shafara</p>
+            <p className="mt-4 md:mt-0">Made by Juma Shafara</p>
           </div>
         </div>
       </div>

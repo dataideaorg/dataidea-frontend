@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { Navbar } from '../components/Navbar';
 import Button from '../components/Button';
+import { IconArrowRight, IconCheck, IconUsers } from '../components/icons';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -141,22 +142,22 @@ export default function Careers() {
               Why Join DATAIDEA?
             </h2>
             <div className="grid md:grid-cols-3 gap-8">
-              <div>
-                <div className="text-4xl mb-3 grayscale opacity-80">🚀</div>
+              <div className="flex flex-col items-center">
+                <IconArrowRight className="h-6 w-6 text-bright mb-3" />
                 <h3 className="text-xl font-semibold text-type mb-2">Growth</h3>
                 <p className="text-support">
                   Continuous learning and professional development opportunities
                 </p>
               </div>
-              <div>
-                <div className="text-4xl mb-3 grayscale opacity-80">🤝</div>
+              <div className="flex flex-col items-center">
+                <IconUsers className="h-6 w-6 text-bright mb-3" />
                 <h3 className="text-xl font-semibold text-type mb-2">Collaboration</h3>
                 <p className="text-support">
                   Work with a passionate team of data enthusiasts
                 </p>
               </div>
-              <div>
-                <div className="text-4xl mb-3 grayscale opacity-80">💡</div>
+              <div className="flex flex-col items-center">
+                <IconCheck className="h-6 w-6 text-bright mb-3" />
                 <h3 className="text-xl font-semibold text-type mb-2">Impact</h3>
                 <p className="text-support">
                   Make a real difference in how businesses use data

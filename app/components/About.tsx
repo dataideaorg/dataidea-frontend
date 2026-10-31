@@ -2,6 +2,14 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import {
+  IconBook,
+  IconCalendar,
+  IconCertificate,
+  IconLayers,
+  IconUser,
+  IconUsers,
+} from './icons';
 
 export const About: React.FC = () => {
   const containerVariants = {
@@ -25,32 +33,32 @@ export const About: React.FC = () => {
 
   const features = [
     {
-      icon: '🎯',
+      Icon: IconBook,
       title: 'Career-Focused Education',
       description: 'Programs designed with industry demand in mind. Get practical skills employers are looking for.',
     },
     {
-      icon: '👨‍🏫',
+      Icon: IconUser,
       title: 'Expert Team',
       description: 'Learn from and work with professionals at leading tech companies with real-world experience.',
     },
     {
-      icon: '🤝',
+      Icon: IconUsers,
       title: 'Supportive Community',
       description: 'Join a vibrant network of learners and mentors across Africa supporting each other\'s growth.',
     },
     {
-      icon: '💼',
+      Icon: IconLayers,
       title: 'End-to-End Development',
       description: 'From concept to deployment, we build custom websites and AI solutions tailored to your needs.',
     },
     {
-      icon: '⏱️',
+      Icon: IconCalendar,
       title: 'Flexible & Scalable',
       description: 'Flexible learning options and scalable development solutions that grow with your needs.',
     },
     {
-      icon: '🏆',
+      Icon: IconCertificate,
       title: 'Quality Guaranteed',
       description: 'Earn recognized certifications and get professional-grade development with ongoing support.',
     },
@@ -101,7 +109,7 @@ export const About: React.FC = () => {
               variants={itemVariants}
               className="bg-panel border border-line rounded-xl p-8"
             >
-              <div className="text-4xl mb-4 grayscale opacity-70">{feature.icon}</div>
+              <feature.Icon className="h-6 w-6 text-bright mb-4" />
               <h3 className="text-xl font-bold text-bright mb-3">{feature.title}</h3>
               <p className="text-support leading-relaxed">{feature.description}</p>
             </motion.div>

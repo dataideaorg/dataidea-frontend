@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import { WhatsAppButton } from "./components/WhatsAppButton";
+import { themeInitScript } from "./lib/theme";
 
 export const metadata: Metadata = {
   title: "DATAIDEA - Learn Programming for Data Science",
@@ -36,8 +38,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet" />
@@ -62,10 +65,12 @@ export default function RootLayout({
       <body
         className="font-sans antialiased bg-ground text-type"
       >
-        <AuthProvider>
-          {children}
-          <WhatsAppButton />
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            {children}
+            <WhatsAppButton />
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

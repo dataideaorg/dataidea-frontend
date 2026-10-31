@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Button from './Button';
+import { IconBook, IconCheck, IconMonitor } from './icons';
 
 export const Services: React.FC = () => {
   const containerVariants = {
@@ -36,7 +37,7 @@ export const Services: React.FC = () => {
         'Flexible Learning Paths',
         'Free Learning Materials',
       ],
-      icon: '📚',
+      Icon: IconBook,
       cta: 'View January Cohort',
       ctaAction: () => {
         window.location.href = '/cohort';
@@ -53,7 +54,7 @@ export const Services: React.FC = () => {
         'API Development',
         'Ongoing Support & Maintenance',
       ],
-      icon: '💻',
+      Icon: IconMonitor,
       cta: 'Contact Us',
       ctaAction: () => window.open('https://forms.gle/9CYpgT8HY1xusFU3A', '_blank'),
     },
@@ -104,9 +105,7 @@ export const Services: React.FC = () => {
               variants={itemVariants}
               className="bg-panel border border-line rounded-xl p-8 md:p-10 transition-colors duration-300 hover:border-featured group"
             >
-              <div className="text-6xl mb-6 grayscale opacity-70 group-hover:opacity-100 transition-opacity">
-                {service.icon}
-              </div>
+              <service.Icon className="h-6 w-6 text-bright mb-6" />
 
               <h3 className="text-3xl font-bold text-bright mb-4">{service.title}</h3>
 
@@ -121,7 +120,7 @@ export const Services: React.FC = () => {
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {service.features.map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-support text-sm">
-                      <span className="text-bright mt-1">✓</span>
+                      <IconCheck className="h-4 w-4 text-bright mt-0.5 shrink-0" />
                       <span>{feature}</span>
                     </li>
                   ))}
