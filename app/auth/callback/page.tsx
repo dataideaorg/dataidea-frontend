@@ -1,18 +1,20 @@
-'use client';
+"use client";
 
-import { Suspense } from 'react';
-import { GoogleOAuthHandler } from '../../components/GoogleOAuthHandler';
+import { useEffect, useRef } from "react";
+import { finishSignIn } from "@/lib/student";
 
-export default function AuthCallbackPage() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-ground">
-      <div className="text-bright text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-        <p>Completing authentication...</p>
-      </div>
-      <Suspense fallback={<div>Loading...</div>}>
-        <GoogleOAuthHandler />
-      </Suspense>
-    </div>
-  );
+// Google sends people here through the API, with a code that works once.
+export default function AuthCallback() {
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const code = new URLSearchParams(window.location.search).get("code");
+    const failed = () => window.location.replace("/student?auth_error=1");
+    if (!code) return failed();
+    finishSignIn(code).then((response) => (response.ok ? window.location.replace("/student") : failed()), failed);
+  }, []);
+
+  return <p role="status" className="wrap min-h-[60vh] py-20">Signing you in</p>;
 }

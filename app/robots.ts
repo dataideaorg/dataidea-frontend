@@ -1,16 +1,6 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dataidea.org";
+import { SITE } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/admin/", "/auth/", "/dashboard", "/enrollments", "/certificates"],
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-  };
+  return { rules: { userAgent: "*", allow: "/", disallow: ["/auth/"] }, sitemap: `${SITE}/sitemap.xml` };
 }

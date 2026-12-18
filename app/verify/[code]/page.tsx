@@ -1,477 +1,98 @@
-'use client';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Logo } from "@/components/Logo";
+import { API, CONTACT, longDate, SITE } from "@/lib/site";
+import { Actions } from "./Actions";
 
-import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
-import { getBackendUrl } from '@/app/lib/auth';
-import { CertificateVerification } from '@/app/lib/types';
-import { Navbar } from '@/app/components/Navbar';
-import { Logo } from '@/app/components/Logo';
+type Certificate = {
+  certificate_number: string;
+  student_name: string;
+  course_title: string;
+  issued_date: string;
+  verification_code: string;
+  course: { description: string; duration: string; skills: string[] };
+};
 
-export default function VerifyCertificate() {
-  const params = useParams();
-  const code = params.code as string;
-  const [verification, setVerification] = useState<CertificateVerification | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+/** The certificate, null if there is none, or "unavailable" if we could not ask. */
+async function find(code: string): Promise<Certificate | null | "unavailable"> {
+  if (!/^[0-9a-f-]{36}$/i.test(code)) return null;
+  try {
+    const response = await fetch(`${API}/school/verify/${code}/`, { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (response.ok) return (await response.json()).certificate;
+    return response.status === 404 ? null : "unavailable";
+  } catch {
+    return "unavailable";
+  }
+}
 
-  useEffect(() => {
-    if (code) {
-      verifyCertificate(code);
-    }
-  }, [code]);
+type Props = { params: Promise<{ code: string }> };
 
-  // Add print styles
-  useEffect(() => {
-    const style = document.createElement('style');
-    style.textContent = `
-      @media print {
-        @page {
-          margin: 0;
-          size: A4 portrait;
-        }
-
-        body {
-          -webkit-print-color-adjust: exact !important;
-          print-color-adjust: exact !important;
-          color-adjust: exact !important;
-        }
-
-        * {
-          -webkit-print-color-adjust: exact !important;
-          print-color-adjust: exact !important;
-          color-adjust: exact !important;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-    return () => {
-      document.head.removeChild(style);
-    };
-  }, []);
-
-  const verifyCertificate = async (verificationCode: string) => {
-    try {
-      const response = await fetch(`${getBackendUrl()}/school/verify/${verificationCode}/`);
-      const data = await response.json();
-
-      if (response.ok) {
-        setVerification(data);
-      } else {
-        setError(data.detail || 'Certificate verification failed');
-      }
-    } catch (err) {
-      console.error('Verification error:', err);
-      setError('Failed to verify certificate. Please try again.');
-    } finally {
-      setLoading(false);
-    }
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const found = await find((await params).code);
+  const robots = { index: false };
+  if (!found || found === "unavailable") return { title: "Certificate check", robots };
+  return {
+    title: `${found.student_name}, ${found.course_title}`,
+    description: `Verified DATAIDEA certificate ${found.certificate_number}.`,
+    robots,
   };
+}
 
-  if (loading) {
+export default async function CertificatePage({ params }: Props) {
+  const found = await find((await params).code);
+
+  if (!found || found === "unavailable") {
     return (
-      <div className="min-h-screen bg-ground text-type">
-        <Navbar />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12">
-          {/* Verification Badge Skeleton */}
-          <div className="flex justify-center mb-8">
-            <div className="h-14 w-48 bg-panel rounded-full animate-pulse"></div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Certificate Skeleton */}
-            <div className="lg:col-span-9 order-2 lg:order-1">
-              <div className="bg-ground border-2 border-line rounded-lg overflow-hidden animate-pulse">
-                <div className="bg-panel p-8 border-b border-line">
-                  <div className="h-10 bg-panel rounded w-1/2 mx-auto mb-2"></div>
-                  <div className="h-6 bg-panel rounded w-1/3 mx-auto"></div>
-                </div>
-                <div className="p-12 space-y-8">
-                  <div className="text-center space-y-4">
-                    <div className="h-4 bg-panel rounded w-1/4 mx-auto"></div>
-                    <div className="h-8 bg-panel rounded w-1/2 mx-auto"></div>
-                    <div className="h-4 bg-panel rounded w-1/3 mx-auto"></div>
-                    <div className="h-7 bg-panel rounded w-2/3 mx-auto"></div>
-                  </div>
-                  <div className="border-t border-b border-line py-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {[1, 2, 3, 4].map((i) => (
-                        <div key={i}>
-                          <div className="h-3 bg-panel rounded w-1/2 mb-2"></div>
-                          <div className="h-5 bg-panel rounded w-3/4"></div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="h-4 bg-panel rounded w-full mx-auto"></div>
-                    <div className="h-4 bg-panel rounded w-2/3 mx-auto"></div>
-                  </div>
-                </div>
-                <div className="bg-panel p-4 border-t border-line">
-                  <div className="h-4 bg-panel rounded w-1/2 mx-auto"></div>
-                </div>
-              </div>
-            </div>
-
-            {/* Sidebar Skeleton */}
-            <div className="lg:col-span-3 order-1 lg:order-2">
-              <div className="bg-ground border border-line rounded-lg p-6 animate-pulse">
-                <div className="h-6 bg-panel rounded w-3/4 mb-4"></div>
-                <div className="space-y-4 mb-6">
-                  <div>
-                    <div className="h-3 bg-panel rounded w-1/2 mb-2"></div>
-                    <div className="h-4 bg-panel rounded w-full"></div>
-                  </div>
-                  <div>
-                    <div className="h-3 bg-panel rounded w-1/2 mb-2"></div>
-                    <div className="h-16 bg-panel rounded w-full"></div>
-                  </div>
-                  <div>
-                    <div className="h-3 bg-panel rounded w-1/2 mb-2"></div>
-                    <div className="h-6 bg-panel rounded-full w-20"></div>
-                  </div>
-                  <div>
-                    <div className="h-3 bg-panel rounded w-1/2 mb-2"></div>
-                    <div className="h-4 bg-panel rounded w-2/3"></div>
-                  </div>
-                </div>
-                <div className="border-t border-line pt-6">
-                  <div className="h-24 bg-panel rounded mb-4"></div>
-                  <div className="h-12 bg-panel rounded"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="wrap min-h-[60vh] py-12 md:py-20">
+        <h1 className="text-4xl md:text-5xl">{found ? "We could not check this right now" : "No certificate has this code"}</h1>
+        <p className="mt-4 max-w-xl">
+          {found
+            ? "This says nothing about the certificate. Our records did not answer, so try again in a minute."
+            : "Check that the whole code was copied. If it was, DATAIDEA did not issue this certificate."}
+        </p>
+        <p className="mt-6">
+          <Link href="/verify" className="link">Check another code</Link> or <a className="link" href={`mailto:${CONTACT.email}`}>write to us</a>.
+        </p>
       </div>
     );
   }
 
+  const issued = new Date(found.issued_date);
+  const linkedIn = `https://www.linkedin.com/profile/add?${new URLSearchParams({
+    startTask: "CERTIFICATION_NAME",
+    name: found.course_title,
+    organizationName: "DATAIDEA",
+    issueYear: String(issued.getFullYear()),
+    issueMonth: String(issued.getMonth() + 1),
+    certId: found.certificate_number,
+    certUrl: `${SITE}/verify/${found.verification_code}`,
+  })}`;
+
   return (
-    <div className="min-h-screen bg-ground text-type">
-      <div className="print:hidden">
-        <Navbar />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 print:max-w-4xl print:pt-0 print:px-0">
-        {error || !verification?.valid ? (
-          // Invalid Certificate
-          <div className="bg-ground border-2 border-line rounded-lg p-12 text-center">
-            <div className="w-16 h-16 bg-panel rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg
-                className="w-8 h-8 text-mute"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </div>
-            <h1 className="text-2xl font-bold text-bright mb-2 font-serif">Certificate Not Valid</h1>
-            <p className="text-support mb-6">
-              {error || verification?.detail || 'This certificate could not be verified.'}
-            </p>
-            <button
-              onClick={() => window.location.href = '/'}
-              className="px-6 py-3 bg-signal text-black font-semibold rounded-lg hover:bg-signal-press transition-colors"
-            >
-              Return to Home
-            </button>
-          </div>
-        ) : (
-          // Valid Certificate
-          <div>
-            {/* Verification Status Badge */}
-            <div className="flex justify-center mb-8 print:hidden">
-              <div className="inline-flex items-center space-x-2 px-6 py-3 bg-panel border border-line rounded-full">
-                <svg
-                  className="w-6 h-6 text-bright"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                <span className="text-bright font-semibold">Verified Certificate</span>
-              </div>
-            </div>
-
-            {/* Two Column Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              {/* Left Side - Certificate Display */}
-              <div className="lg:col-span-9 order-2 lg:order-1">
-            {/* Certificate Display */}
-            <div className="bg-ground border-2 border-line rounded-lg overflow-hidden shadow-2xl print:shadow-none print:border-0">
-              {/* Decorative Header */}
-              <div className="bg-gradient-to-r from-panel via-ground to-panel p-8 border-b border-line">
-                <div className="text-center">
-                  <div className="mb-2 flex justify-center text-4xl">
-                    <Logo />
-                  </div>
-                  <p className="text-support text-lg">Certificate of Completion</p>
-                </div>
-              </div>
-
-              {/* Certificate Content */}
-              <div className="p-12 space-y-8">
-                <div className="text-center">
-                  <p className="text-mute mb-2">This is to certify that</p>
-                  <h2 className="text-3xl font-bold text-bright mb-6 font-serif">
-                    {verification.certificate?.student_name}
-                  </h2>
-                  <p className="text-mute mb-2">has successfully completed the course</p>
-                  <h3 className="text-2xl font-semibold text-bright mb-8">
-                    {verification.certificate?.course_title}
-                  </h3>
-                </div>
-
-                {/* Certificate Details */}
-                <div className="border-t border-b border-line py-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <p className="text-sm text-mute mb-1">Certificate Number</p>
-                      <div className="flex items-center gap-2">
-                        <p className="font-mono text-support font-semibold">
-                          {verification.certificate?.certificate_number}
-                        </p>
-                        <button
-                          onClick={() => {
-                            navigator.clipboard.writeText(verification.certificate?.certificate_number || '');
-                            alert('Certificate ID copied to clipboard!');
-                          }}
-                          className="p-1 hover:bg-panel rounded transition-colors print:hidden"
-                          title="Copy Certificate ID"
-                        >
-                          <svg
-                            className="w-4 h-4 text-support hover:text-bright"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                            />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                    <div>
-                      <p className="text-sm text-mute mb-1">Issue Date</p>
-                      <p className="font-semibold text-type">
-                        {verification.certificate?.issued_date &&
-                          new Date(verification.certificate.issued_date).toLocaleDateString(
-                            'en-US',
-                            {
-                              year: 'numeric',
-                              month: 'long',
-                              day: 'numeric',
-                            }
-                          )}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-mute mb-1">Verification Code</p>
-                      <p className="font-mono text-xs text-support break-all">
-                        {verification.certificate?.verification_code}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-mute mb-1">Status</p>
-                      <div className="flex items-center space-x-2">
-                        <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
-                        <span className="text-bright font-semibold">Valid & Verified</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer Note */}
-                <div className="text-center text-sm text-mute">
-                  <p className="mb-2">
-                    This certificate is issued by DATAIDEA and can be verified at any time using the
-                    verification code above.
-                  </p>
-                  <p>Visit dataidea.org to learn more about our courses.</p>
-                </div>
-              </div>
-
-              {/* Decorative Footer */}
-              <div className="bg-gradient-to-r from-panel via-ground to-panel p-4 border-t border-line">
-                <div className="flex items-center justify-center space-x-4 text-xs text-mute">
-                  <span>Verified on {new Date().toLocaleDateString()}</span>
-                  <span>•</span>
-                  <span>Powered by DATAIDEA</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="mt-8 flex justify-center space-x-4 print:hidden">
-              <button
-                onClick={() => window.print()}
-                className="px-6 py-3 bg-signal text-black font-semibold rounded-lg hover:bg-signal-press transition-colors flex items-center space-x-2"
-              >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
-                  />
-                </svg>
-                <span>Print Certificate</span>
-              </button>
-              <button
-                onClick={() => {
-                  navigator.clipboard.writeText(window.location.href);
-                  alert('Verification link copied to clipboard!');
-                }}
-                className="px-6 py-3 bg-panel border border-line hover:border-line rounded-lg transition-colors flex items-center space-x-2"
-              >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
-                  />
-                </svg>
-                <span>Share</span>
-              </button>
-            </div>
-
-            {/* Info Box */}
-            <div className="mt-8 bg-panel border border-line rounded-lg p-6 print:hidden">
-              <div className="flex items-start space-x-3">
-                <svg
-                  className="w-6 h-6 text-support mt-0.5 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                <div>
-                  <p className="font-semibold text-bright mb-2">About This Certificate</p>
-                  <p className="text-sm text-support">
-                    This is an official certificate issued by DATAIDEA. The certificate details above
-                    have been cryptographically verified against our secure database. You can verify
-                    this certificate at any time by visiting this page or using the verification code.
-                  </p>
-                </div>
-              </div>
-            </div>
-              </div>
-
-              {/* Right Sidebar - Course Info Card */}
-              <div className="lg:col-span-3 order-1 lg:order-2 print:hidden">
-                <div className="bg-ground border border-line rounded-lg p-6 sticky top-24">
-                  <div className="flex items-center gap-2 mb-4">
-                    <svg className="w-6 h-6 text-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
-                    <h3 className="text-lg font-bold text-bright font-serif">Course Information</h3>
-                  </div>
-
-                  <div className="space-y-4 mb-6">
-                    <div>
-                      <p className="text-sm text-mute mb-1">Course Title</p>
-                      <p className="text-bright font-semibold">{verification.certificate?.course_title}</p>
-                    </div>
-
-                    {verification.certificate?.course?.description && (
-                      <div>
-                        <p className="text-sm text-mute mb-1">Description</p>
-                        <p className="text-sm text-type line-clamp-3">{verification.certificate.course.description}</p>
-                      </div>
-                    )}
-
-                    {verification.certificate?.course?.level && (
-                      <div>
-                        <p className="text-sm text-mute mb-1">Level</p>
-                        <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium border ${
-                          verification.certificate.course.level === 'beginner' ? 'bg-green-500/10 text-green-400 border-green-500/20' :
-                          verification.certificate.course.level === 'intermediate' ? 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20' :
-                          verification.certificate.course.level === 'advanced' ? 'bg-red-500/10 text-red-400 border-red-500/20' :
-                          'bg-blue-500/10 text-blue-400 border-blue-500/20'
-                        }`}>
-                          {verification.certificate.course.level.toUpperCase()}
-                        </span>
-                      </div>
-                    )}
-
-                    {verification.certificate?.course?.duration && (
-                      <div>
-                        <p className="text-sm text-mute mb-1">Duration</p>
-                        <p className="text-type">{verification.certificate.course.duration}</p>
-                      </div>
-                    )}
-
-                    {verification.certificate?.course?.skills && verification.certificate.course.skills.length > 0 && (
-                      <div>
-                        <p className="text-sm text-mute mb-2">Skills Covered</p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {verification.certificate.course.skills.map((skill, index) => (
-                            <span
-                              key={index}
-                              className="px-2 py-0.5 bg-panel border border-line rounded text-xs text-support"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="border-t border-line pt-6">
-                    <div className="bg-panel rounded-lg p-4 mb-4">
-                      <h4 className="text-sm font-semibold text-bright mb-2">Interested in this course?</h4>
-                      <p className="text-xs text-support">
-                        Join our training program and earn your own certificate
-                      </p>
-                    </div>
-                    <a
-                      href="/cohort"
-                      className="block w-full px-4 py-3 bg-signal text-black font-semibold rounded-lg hover:bg-signal-press transition-colors text-center"
-                    >
-                      Join the January Cohort
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
+    <div className="wrap max-w-4xl py-10 md:py-16 print:p-0">
+      <p className="no-print mb-6 flex items-center justify-center gap-2 font-semibold text-white">
+        <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6.5" /></svg>
+        Valid and verified
+      </p>
+      <article className="certificate rounded-2xl border-2 border-white bg-ground px-6 py-12 text-center md:px-16">
+        <Logo className="text-4xl" />
+        <p className="mt-8">This certifies that</p>
+        <h1 className="mt-1 text-4xl md:text-5xl">{found.student_name}</h1>
+        <p className="mt-6">completed</p>
+        <p className="mt-1 font-serif text-2xl text-white md:text-3xl">{found.course_title}</p>
+        <dl className="mt-10 grid gap-6 border-t border-line pt-8 text-base sm:grid-cols-2">
+          <div><dt>Issued</dt><dd className="font-semibold text-white">{longDate(found.issued_date)}</dd></div>
+          <div><dt>Certificate number</dt><dd className="font-mono font-semibold text-white">{found.certificate_number}</dd></div>
+          <div className="sm:col-span-2"><dt>Verify at dataidea.org/verify</dt><dd className="font-mono text-sm break-all">{found.verification_code}</dd></div>
+        </dl>
+      </article>
+      <Actions linkedIn={linkedIn} />
+      <section className="no-print mt-14 border-t border-line pt-8">
+        <h2 className="text-2xl">What the course covers</h2>
+        <p className="mt-3">{found.course.description}</p>
+        <p className="mt-3 text-base">{[found.course.duration, ...found.course.skills].join(", ")}</p>
+        <p className="mt-6"><Link href="/" className="link">See the next cohort</Link></p>
+      </section>
     </div>
   );
 }
