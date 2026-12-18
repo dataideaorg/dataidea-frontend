@@ -57,7 +57,7 @@ export default async function Home() {
 
   const questions = [
     ["Do I need to know how to code?", "No. Week 1 starts with your first line of Python."],
-    ["Where do classes happen?", "Sessions are live. Join from Kampala or remotely."],
+    ["Where do classes happen?", "Online. Sessions are live, so you can join from anywhere with an internet connection."],
     ...(price?.monthly
       ? [["How does paying monthly work?", `You pay ${ugx(price.monthly.price)} before the start, then the same again each month, ${price.monthly.months} payments in all. The total is ${ugx(price.monthly.total)}.`]]
       : []),
@@ -76,7 +76,7 @@ export default async function Home() {
               Programming for <span className="mark">data science</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg md:text-xl">
-              Go from your first line of Python to a finished data project in 12 weeks, in live classes with feedback on your work.
+              Go from your first line of Python to a finished data project in 12 weeks, in live online classes with feedback on your work.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/apply" className="btn btn-primary">{apply}</Link>

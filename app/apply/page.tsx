@@ -17,6 +17,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
     ["Starts", longDate(cohort.start_date)],
     ["Ends", longDate(cohort.end_date)],
     ["Seats", String(cohort.seats)],
+    ["Where", "Online"],
     ["Pay in full", ugx(price.now)],
     ...(price.monthly ? [["Or pay monthly", `${ugx(price.monthly.price)} x ${price.monthly.months}`]] : []),
   ];

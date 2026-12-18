@@ -11,7 +11,7 @@ const serif = DM_Serif_Text({ subsets: ["latin"], weight: "400", variable: "--fo
 
 const title = "DATAIDEA: Programming for data science, live in 12 weeks";
 const description =
-  "A live 12-week data science course from Kampala. Start with your first line of Python and finish with your own project and a certificate anyone can verify.";
+  "A live online data science course in 12 weeks. Start with your first line of Python and finish with your own project and a certificate anyone can verify.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
