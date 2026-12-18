@@ -39,7 +39,7 @@ const FALLBACK: Cohort = {
   start_date: "2027-01-12",
   end_date: "2027-04-05",
   seats: 25,
-  price: 950_000,
+  price: 900_000,
   early_bird_price: 750_000,
   early_bird_until: "2026-12-15",
   monthly_price: 350_000,
