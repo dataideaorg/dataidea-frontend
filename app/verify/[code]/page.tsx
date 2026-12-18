@@ -70,19 +70,19 @@ export default async function CertificatePage({ params }: Props) {
 
   return (
     <div className="wrap max-w-4xl py-10 md:py-16 print:p-0">
-      <p className="no-print mb-6 flex items-center justify-center gap-2 font-semibold text-white">
+      <p className="no-print mb-6 flex items-center justify-center gap-2 font-semibold text-ink">
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6.5" /></svg>
         Valid and verified
       </p>
-      <article className="certificate rounded-2xl border-2 border-white bg-ground px-6 py-12 text-center md:px-16">
+      <article className="certificate rounded-2xl border-2 border-ink bg-ground px-6 py-12 text-center md:px-16">
         <Logo className="text-4xl" />
         <p className="mt-8">This certifies that</p>
         <h1 className="mt-1 text-4xl md:text-5xl">{found.student_name}</h1>
         <p className="mt-6">completed</p>
-        <p className="mt-1 font-serif text-2xl text-white md:text-3xl">{found.course_title}</p>
+        <p className="mt-1 font-serif text-2xl text-ink md:text-3xl">{found.course_title}</p>
         <dl className="mt-10 grid gap-6 border-t border-line pt-8 text-base sm:grid-cols-2">
-          <div><dt>Issued</dt><dd className="font-semibold text-white">{longDate(found.issued_date)}</dd></div>
-          <div><dt>Certificate number</dt><dd className="font-mono font-semibold text-white">{found.certificate_number}</dd></div>
+          <div><dt>Issued</dt><dd className="font-semibold text-ink">{longDate(found.issued_date)}</dd></div>
+          <div><dt>Certificate number</dt><dd className="font-mono font-semibold text-ink">{found.certificate_number}</dd></div>
           <div className="sm:col-span-2"><dt>Verify at dataidea.org/verify</dt><dd className="font-mono text-sm break-all">{found.verification_code}</dd></div>
         </dl>
       </article>

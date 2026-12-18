@@ -1,20 +1,59 @@
 @import "tailwindcss";
 
-/* Night theme and Signal, from branding/brand-guidelines.md */
-@theme {
+/*
+ * Night and Day themes, from branding/brand-guidelines.md.
+ * Night is the default. Day follows the visitor's device setting.
+ * Write colours by job (ink, type, ground...), never as white or black,
+ * so both themes stay right. White and black are only for fixed things:
+ * logo tiles that need paper, and type on a signal fill.
+ */
+:root {
+  --ground: #0a0a0a;
+  --panel: #1c1c1c;
+  --hover: #262626;
+  --line: #2e2e2e;
+  --wash: #152726;
+  --mute: #8a8a8a;
+  --type: #e5e5e5;
+  --ink: #fff;
+  --link: #fff;
+  --dim: #555;
+  --error: #ffb4b4;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --ground: #fff;
+    --panel: #f7f7f7;
+    --hover: #efefef;
+    --line: #e6e6e6;
+    --wash: #e7fffd;
+    --mute: #595959;
+    --type: #1a1a1a;
+    --ink: #000;
+    --link: #005c57;
+    --dim: #c8c8c8;
+    --error: #b3261e;
+    color-scheme: light;
+  }
+}
+
+@theme inline {
   --color-*: initial;
   --color-white: #fff;
   --color-black: #000;
   --color-signal: #67fff0;
   --color-signal-press: #3ad9cc;
-  --color-ground: #0a0a0a;
-  --color-panel: #1c1c1c;
-  --color-hover: #262626;
-  --color-line: #2e2e2e;
-  --color-wash: #152726;
-  --color-mute: #8a8a8a;
-  --color-type: #e5e5e5;
-  --color-error: #ffb4b4;
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-wash: var(--wash);
+  --color-mute: var(--mute);
+  --color-type: var(--type);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-error: var(--error);
   --font-sans: var(--font-dm-sans), -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-serif: var(--font-dm-serif), Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -22,7 +61,6 @@
 
 @layer base {
   html {
-    color-scheme: dark;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
@@ -31,12 +69,12 @@
     overflow-x: clip;
   }
   h1, h2 {
-    @apply font-serif font-normal text-white;
+    @apply font-serif font-normal text-ink;
     line-height: 1.15;
     text-wrap: balance;
   }
   h3 {
-    @apply text-xl font-bold text-white;
+    @apply text-xl font-bold text-ink;
     line-height: 1.4;
   }
   h1 { line-height: 1.2; }
@@ -51,7 +89,7 @@
   .wrap { @apply mx-auto w-full max-w-6xl px-4 md:px-8; }
   .band { @apply py-16 md:py-24; }
   .title { @apply text-3xl md:text-5xl; }
-  .link { @apply font-medium text-white underline underline-offset-4; }
+  .link { @apply font-medium underline underline-offset-4; color: var(--link); }
   .pill { @apply inline-block rounded-full border border-line bg-panel px-4 py-2 text-sm font-semibold; }
   .card { @apply rounded-xl border border-line bg-panel p-6 md:p-8; }
 
@@ -59,8 +97,8 @@
     @apply inline-flex items-center justify-center rounded-full border-2 border-transparent px-7 py-3 text-center font-semibold transition-colors duration-300 active:scale-95 disabled:opacity-60;
   }
   .btn-primary { @apply bg-signal text-black hover:bg-signal-press; }
-  .btn-primary:focus-visible { outline-color: #fff; }
-  .btn-outline { @apply border-white text-white hover:bg-white/10; }
+  .btn-primary:focus-visible { outline-color: var(--ink); }
+  .btn-outline { @apply border-ink text-ink hover:bg-ink/10; }
   .btn-small { @apply px-4 py-1.5 text-sm; }
 
   .mark {
@@ -74,7 +112,7 @@
   }
 
   .field { @apply block; }
-  .field > span { @apply mb-2 block text-base font-semibold text-white; }
+  .field > span { @apply mb-2 block text-base font-semibold text-ink; }
   .field input, .field select, .field textarea {
     @apply block w-full rounded-lg border border-line bg-ground px-4 py-3 text-base text-type placeholder:text-mute;
   }
@@ -93,6 +131,12 @@
     background: url("/jigsaw.svg") 0 0 / 192px;
     filter: invert(1);
     opacity: 0.035;
+  }
+  @media (prefers-color-scheme: light) {
+    .jigsaw { filter: none; opacity: 0.05; }
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    }
   }
 
   .bar { transform-origin: bottom; animation: grow 0.7s ease-out backwards; }

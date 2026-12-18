@@ -18,8 +18,8 @@ export function ApplyForm({ open, plans, chosen }: Props) {
         {seat ? (
           <>
             <dl className="mt-6 grid gap-6 sm:grid-cols-2">
-              <div><dt className="text-base">Your reference</dt><dd className="font-mono text-2xl font-bold text-white">{result.reference}</dd></div>
-              <div><dt className="text-base">Your price</dt><dd className="text-xl font-bold text-white">{result.quote}</dd></div>
+              <div><dt className="text-base">Your reference</dt><dd className="font-mono text-2xl font-bold text-ink">{result.reference}</dd></div>
+              <div><dt className="text-base">Your price</dt><dd className="text-xl font-bold text-ink">{result.quote}</dd></div>
             </dl>
             <div className="mt-6 border-t border-line pt-6">
               <h3>To confirm your seat</h3>
@@ -47,13 +47,13 @@ export function ApplyForm({ open, plans, chosen }: Props) {
       />
       {open && plans.length > 1 && (
         <fieldset>
-          <legend className="mb-2 text-base font-semibold text-white">How you want to pay</legend>
+          <legend className="mb-2 text-base font-semibold text-ink">How you want to pay</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {plans.map((plan) => (
-              <label key={plan.value} className="flex cursor-pointer gap-3 rounded-lg border border-line p-4 has-checked:border-white has-checked:bg-panel">
+              <label key={plan.value} className="flex cursor-pointer gap-3 rounded-lg border border-line p-4 has-checked:border-ink has-checked:bg-panel">
                 <input type="radio" name="plan" value={plan.value} defaultChecked={plan.value === chosen} className="mt-1.5 size-4 shrink-0 accent-white" />
                 <span>
-                  <span className="block font-bold text-white">{plan.price}</span>
+                  <span className="block font-bold text-ink">{plan.price}</span>
                   <span className="block text-base">{plan.note}</span>
                 </span>
               </label>

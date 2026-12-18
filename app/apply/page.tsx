@@ -48,7 +48,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
             <dl className="mt-5 border-t border-line">
               {facts.map(([term, value]) => (
                 <div key={term} className="flex justify-between gap-4 border-b border-line py-3">
-                  <dt>{term}</dt><dd className="text-right font-semibold text-white">{value}</dd>
+                  <dt>{term}</dt><dd className="text-right font-semibold text-ink">{value}</dd>
                 </div>
               ))}
             </dl>

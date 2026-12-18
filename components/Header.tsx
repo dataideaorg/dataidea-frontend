@@ -24,7 +24,7 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-7 text-base font-medium lg:flex">
           {LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-white">
+            <Link key={link.href} href={link.href} className="hover:text-ink">
               {link.label}
             </Link>
           ))}
@@ -38,7 +38,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="-mr-2 p-2.5 text-white"
+            className="-mr-2 p-2.5 text-ink"
             aria-expanded={open}
             aria-controls="menu"
             aria-label={open ? "Close menu" : "Open menu"}

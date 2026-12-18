@@ -21,7 +21,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary", site: "@dataideaorg" },
 };
 
-export const viewport: Viewport = { themeColor: "#0A0A0A" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+  ],
+  colorScheme: "dark light",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

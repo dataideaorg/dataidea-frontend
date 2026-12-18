@@ -14,6 +14,8 @@ Dates, prices, payment details, instructor and testimonials come from Django adm
 
 Look and wording follow `branding/brand-guidelines.md`.
 
+The site has two themes, Night and Day, chosen by the visitor's device setting. Write colours by job (`ground`, `panel`, `line`, `type`, `ink`, `mute`), never `white` or `black`, and check pages in both themes. The values live in `app/globals.css`.
+
     NEXT_PUBLIC_BACKEND_URL=http://localhost:8000 npm run dev
 
 Pushing to `master` deploys to production. Deploy the backend first when both change.

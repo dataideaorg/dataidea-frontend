@@ -10,7 +10,7 @@ export function TeamForm() {
     return (
       <div role="status">
         <h2 className="text-3xl">We have your message</h2>
-        <p className="mt-4">We will reply to arrange a call. Your reference is <strong className="font-mono text-white">{result.reference}</strong>.</p>
+        <p className="mt-4">We will reply to arrange a call. Your reference is <strong className="font-mono text-ink">{result.reference}</strong>.</p>
       </div>
     );
   }

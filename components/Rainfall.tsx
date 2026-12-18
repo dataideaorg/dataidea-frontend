@@ -11,16 +11,16 @@ const wet = (mm: number) => mm > 100;
 export function Rainfall() {
   return (
     <figure className="rounded-2xl border border-line bg-panel p-5 md:p-8">
-      <p className="text-xl font-bold text-white md:text-2xl">Kampala has two wet seasons</p>
+      <p className="text-xl font-bold text-ink md:text-2xl">Kampala has two wet seasons</p>
       <p className="text-base">Average rain each month, in millimetres</p>
       <div className="mt-6 flex h-52 items-end gap-1 sm:gap-2 md:h-64" role="img" aria-label="Bar chart. Rain peaks at 169 mm in April and 140 mm in November, and is lowest in July at 43 mm.">
         {RAIN.map(([month, mm], i) => (
           <div key={month} className="flex h-full min-w-0 flex-1 flex-col justify-end text-center">
-            <span className={`text-sm tabular-nums ${wet(mm) ? "font-bold text-white" : "hidden text-mute sm:block"}`}>
+            <span className={`text-sm tabular-nums ${wet(mm) ? "font-bold text-ink" : "hidden text-mute sm:block"}`}>
               {Math.round(mm)}
             </span>
             <div
-              className={`bar mt-1 rounded-t-[3px] ${wet(mm) ? "bg-white" : "bg-[#555]"}`}
+              className={`bar mt-1 rounded-t-[3px] ${wet(mm) ? "bg-ink" : "bg-dim"}`}
               style={{ height: `${(mm / MAX) * 82}%`, animationDelay: `${i * 45}ms` }}
             />
             <span className="mt-2 text-sm">

@@ -84,8 +84,8 @@ export default async function Home() {
             </div>
             {cohort && price && (
               <p className="mt-6 text-base">
-                <strong className="text-white">{ugx(price.now)}</strong> in full
-                {price.monthly && <>, or <strong className="text-white">{ugx(price.monthly.price)}</strong> a month for {price.monthly.months} months</>}. {cohort.seats} seats.
+                <strong className="text-ink">{ugx(price.now)}</strong> in full
+                {price.monthly && <>, or <strong className="text-ink">{ugx(price.monthly.price)}</strong> a month for {price.monthly.months} months</>}. {cohort.seats} seats.
               </p>
             )}
           </div>
@@ -96,11 +96,11 @@ export default async function Home() {
       <section className="border-y border-line py-10">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
           <p className="max-w-64 text-base">
-            <strong className="text-white">500+ learners trained.</strong> Our alumni have worked with:
+            <strong className="text-ink">500+ learners trained.</strong> Our alumni have worked with:
           </p>
           <ul className="flex flex-wrap gap-3">
             {ALUMNI.map(([name, file]) => (
-              <li key={file} className="relative h-16 w-28 overflow-hidden rounded-lg bg-white">
+              <li key={file} className="relative h-16 w-28 overflow-hidden rounded-lg border border-line bg-white">
                 <Image src={`/alumni/${file}`} alt={name} fill sizes="112px" className="object-contain p-2 grayscale" />
               </li>
             ))}
@@ -118,7 +118,7 @@ export default async function Home() {
                   <p className="text-base">{part.from === part.to ? `Week ${part.from}` : `Weeks ${part.from} to ${part.to}`}</p>
                   <div className="mt-3 grid grid-cols-12 gap-1" aria-hidden>
                     {Array.from({ length: 12 }, (_, i) => (
-                      <span key={i} className={`h-2 rounded-[2px] ${i + 1 >= part.from && i + 1 <= part.to ? "bg-white" : "bg-line"}`} />
+                      <span key={i} className={`h-2 rounded-[2px] ${i + 1 >= part.from && i + 1 <= part.to ? "bg-ink" : "bg-line"}`} />
                     ))}
                   </div>
                 </div>
@@ -147,7 +147,7 @@ export default async function Home() {
           <div className="rounded-2xl border border-line bg-ground p-8 text-center md:p-12" aria-label="Example of a DATAIDEA certificate">
             <Logo className="text-2xl" />
             <p className="mt-6 text-base">This certifies that</p>
-            <p className="font-serif text-3xl text-white md:text-4xl">Your name</p>
+            <p className="font-serif text-3xl text-ink md:text-4xl">Your name</p>
             <p className="mt-3 text-base">completed Programming for Data Science</p>
             <p className="mt-6 font-mono text-sm text-mute">dataidea.org/verify/your-code</p>
           </div>
@@ -160,9 +160,9 @@ export default async function Home() {
             <h2 className="title">From people who took it</h2>
             <div className="mt-10 grid gap-8 md:grid-cols-3">
               {testimonials.map((t) => (
-                <figure key={t.name} className="flex flex-col justify-between gap-6 border-t-2 border-white pt-6">
-                  <blockquote className="text-xl text-white">“{t.quote}”</blockquote>
-                  <figcaption className="text-base"><strong className="text-white">{t.name}</strong><br />{t.role}</figcaption>
+                <figure key={t.name} className="flex flex-col justify-between gap-6 border-t-2 border-ink pt-6">
+                  <blockquote className="text-xl text-ink">“{t.quote}”</blockquote>
+                  <figcaption className="text-base"><strong className="text-ink">{t.name}</strong><br />{t.role}</figcaption>
                 </figure>
               ))}
             </div>
@@ -179,9 +179,9 @@ export default async function Home() {
                 Cohort of {longDate(cohort.start_date)} to {longDate(cohort.end_date)}. {cohort.seats} seats.
               </p>
               <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
-                <div className="flex flex-col rounded-2xl border-2 border-white bg-panel p-6 md:p-10">
+                <div className="flex flex-col rounded-2xl border-2 border-ink bg-panel p-6 md:p-10">
                   <h3>Pay in full</h3>
-                  <p className="mt-3 text-4xl font-bold text-white md:text-5xl">{ugx(price.now)}</p>
+                  <p className="mt-3 text-4xl font-bold text-ink md:text-5xl">{ugx(price.now)}</p>
                   <p className="mt-3 mb-8">
                     One payment.{price.saving > 0 && ` You save ${ugx(price.saving)}.`}
                     {price.early && ` Early bird price until ${longDate(price.early.until)}, then ${ugx(cohort.price)}.`}
@@ -191,7 +191,7 @@ export default async function Home() {
                 {price.monthly && (
                   <div className="flex flex-col rounded-2xl border border-line bg-panel p-6 md:p-10">
                     <h3>Pay monthly</h3>
-                    <p className="mt-3 text-4xl font-bold text-white md:text-5xl">
+                    <p className="mt-3 text-4xl font-bold text-ink md:text-5xl">
                       {ugx(price.monthly.price)} <span className="text-lg font-normal text-type">a month</span>
                     </p>
                     <p className="mt-3 mb-8">{price.monthly.months} payments. {ugx(price.monthly.total)} in total.</p>
@@ -232,7 +232,7 @@ export default async function Home() {
             <div className="border-t border-line">
               {questions.map(([question, answer]) => (
                 <details key={question} className="group border-b border-line">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-white [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                     {question}
                     <svg viewBox="0 0 24 24" className="size-5 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
                   </summary>
@@ -253,7 +253,7 @@ export default async function Home() {
             {FREE.map(([name, text, href]) => (
               <li key={name} className="border-t border-line">
                 <a href={href} className="group block py-5">
-                  <span className="text-xl font-bold text-white underline-offset-4 group-hover:underline">{name}</span>
+                  <span className="text-xl font-bold text-ink underline-offset-4 group-hover:underline">{name}</span>
                   <span className="block">{text}</span>
                 </a>
               </li>

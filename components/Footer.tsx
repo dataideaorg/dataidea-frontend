@@ -50,11 +50,11 @@ export function Footer() {
         </div>
         {GROUPS.map((group) => (
           <div key={group.title}>
-            <p className="mb-2 font-bold text-white">{group.title}</p>
+            <p className="mb-2 font-bold text-ink">{group.title}</p>
             <ul>
               {group.links.map(([label, href]) => (
                 <li key={label}>
-                  <Link href={href} className="inline-block py-1.5 hover:text-white hover:underline">
+                  <Link href={href} className="inline-block py-1.5 hover:text-ink hover:underline">
                     {label}
                   </Link>
                 </li>
