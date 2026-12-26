@@ -36,7 +36,7 @@ export default async function TeamsPage() {
           ))}
         </div>
       </div>
-      <div className="card h-fit rounded-2xl"><TeamForm /></div>
+      <div className="card h-fit"><TeamForm /></div>
     </div>
   );
 }

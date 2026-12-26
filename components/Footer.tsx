@@ -37,7 +37,7 @@ const GROUPS = [
 
 export function Footer() {
   return (
-    <footer className="no-print border-t border-line py-14 text-base">
+    <footer className="no-print black dots border-t-4 border-edge py-14 [--dot:#2b2920] text-base">
       <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Logo className="text-3xl" />

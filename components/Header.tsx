@@ -17,14 +17,14 @@ export function Header() {
   const close = () => setOpen(false);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-ground">
+    <header className="no-print sticky top-0 z-40 border-b-4 border-edge bg-ground">
       <div className="wrap flex h-16 items-center justify-between gap-6">
         <Link href="/" onClick={close}>
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-7 text-base font-medium lg:flex">
+        <nav className="hidden items-center gap-7 text-base font-bold lg:flex">
           {LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-ink">
+            <Link key={link.href} href={link.href} className="decoration-signal decoration-4 underline-offset-8 hover:text-ink hover:underline">
               {link.label}
             </Link>
           ))}
@@ -51,9 +51,9 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <nav id="menu" className="wrap border-t border-line py-2 lg:hidden">
+        <nav id="menu" className="wrap border-t-4 border-edge py-2 lg:hidden">
           {LINKS.map((link) => (
-            <Link key={link.href} href={link.href} onClick={close} className="block py-3 font-medium">
+            <Link key={link.href} href={link.href} onClick={close} className="block py-3 font-bold">
               {link.label}
             </Link>
           ))}

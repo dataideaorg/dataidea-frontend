@@ -1,41 +1,52 @@
 @import "tailwindcss";
 
 /*
- * Night and Day themes, from branding/brand-guidelines.md.
+ * Comic theme: khaki, black and wall white, thick outlines, hard shadows, halftone dots, speech bubbles.
  * Night is the default. Day follows the visitor's device setting.
- * Write colours by job (ink, type, ground...), never as white or black,
- * so both themes stay right. White and black are only for fixed things:
- * logo tiles that need paper, and type on a signal fill.
+ * Write colours by job (ink, type, ground, edge...), never as white or black, so both themes stay right.
+ * .khaki and .black sections look the same in both themes: they set the jobs again for what is inside.
  */
 :root {
-  --ground: #0a0a0a;
-  --panel: #1c1c1c;
-  --hover: #262626;
-  --line: #2e2e2e;
-  --wash: #25231a;
-  --mute: #8a8a8a;
-  --type: #e5e5e5;
-  --ink: #fff;
-  --link: #fff;
-  --dim: #555;
+  --ground: #0a0b0e;
+  --panel: #1a1b20;
+  --hover: #26282e;
+  --line: #3a3c43;
+  --mute: #9a9c96;
+  --type: #dfe2da;
+  --ink: #ecefe8;
+  --link: #ecefe8;
+  --dim: #6a6c70;
   --error: #ffb4b4;
+  --edge: #ecefe8;
+  --shade: #b3a87f;
+  --cut: #ecefe8;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --ground: #fff;
-    --panel: #f7f7f7;
-    --hover: #efefef;
-    --line: #e6e6e6;
-    --wash: #f6f3e9;
-    --mute: #595959;
-    --type: #1a1a1a;
-    --ink: #000;
-    --link: #5f5632;
-    --dim: #c8c8c8;
-    --error: #b3261e;
+    --ground: #ecefe8;
+    --panel: #f8faf5;
+    --hover: #dfe3d8;
+    --line: #bfc3b6;
+    --mute: #55574f;
+    --type: #1c1d20;
+    --ink: #0a0b0e;
+    --link: #4f4728;
+    --dim: #a9ada0;
+    --error: #a81f17;
+    --edge: #0a0b0e;
+    --shade: #0a0b0e;
+    --cut: #0a0b0e;
     color-scheme: light;
   }
+}
+.khaki, .paper {
+  --ground: #ecefe8; --panel: #f8faf5; --type: #0a0b0e; --ink: #0a0b0e; --link: #0a0b0e;
+  --mute: #4a4838; --line: #0a0b0e; --edge: #0a0b0e; --shade: #0a0b0e; --dim: #a9ada0;
+}
+.black {
+  --ground: #0a0b0e; --panel: #1a1b20; --type: #dfe2da; --ink: #ecefe8; --link: #ecefe8;
+  --mute: #9a9c96; --line: #3a3c43; --edge: #ecefe8; --shade: #b3a87f; --dim: #6a6c70;
 }
 
 @theme inline {
@@ -48,7 +59,8 @@
   --color-panel: var(--panel);
   --color-hover: var(--hover);
   --color-line: var(--line);
-  --color-wash: var(--wash);
+  --color-edge: var(--edge);
+  --color-shade: var(--shade);
   --color-mute: var(--mute);
   --color-type: var(--type);
   --color-ink: var(--ink);
@@ -69,15 +81,27 @@
     overflow-x: clip;
   }
   h1, h2 {
-    @apply font-serif font-normal text-ink;
-    line-height: 1.15;
+    @apply font-sans font-black text-ink;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
     text-wrap: balance;
   }
   h3 {
     @apply text-xl font-bold text-ink;
     line-height: 1.4;
   }
-  h1 { line-height: 1.2; }
+  h1 em, h2 em { @apply font-serif font-normal italic; letter-spacing: -0.02em; font-size: 1.08em; }
+  main { position: relative; isolation: isolate; }
+  main::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto auto;
+    width: min(58%, 46rem);
+    height: min(58vw, 26rem);
+    background: radial-gradient(circle, var(--color-signal) 0 24%, transparent 27%) 0 0 / 22px 22px;
+    mask-image: radial-gradient(ellipse at 100% 0, #000 10%, transparent 68%);
+  }
   p { text-wrap: pretty; }
   :focus-visible {
     outline: 2px solid var(--color-signal);
@@ -90,62 +114,94 @@
   .band { @apply py-16 md:py-24; }
   .title { @apply text-3xl md:text-5xl; }
   .link { @apply font-medium underline underline-offset-4; color: var(--link); }
-  .pill { @apply inline-block rounded-full border border-line bg-panel px-4 py-2 text-sm font-semibold; }
-  .card { @apply rounded-xl border border-line bg-panel p-6 md:p-8; }
+  /* A caption box, as in the corner of a comic panel. */
+  .pill {
+    @apply inline-block border-[3px] border-edge bg-signal px-3.5 py-1 text-base font-extrabold text-black;
+    rotate: -1.5deg;
+  }
+  .card, .bubble { @apply rounded-3xl border-4 border-edge bg-panel p-6 text-type md:p-8; box-shadow: 7px 7px 0 var(--shade); }
+  .bubble { position: relative; }
+  .bubble::after {
+    content: "";
+    position: absolute;
+    left: var(--tail, 3rem);
+    bottom: -18px;
+    width: 28px;
+    height: 28px;
+    background: inherit;
+    border: solid var(--edge);
+    border-width: 0 4px 4px 0;
+    transform: rotate(45deg) skew(12deg, 12deg);
+  }
+  .tile { @apply border-4 border-edge bg-panel p-6 md:p-7; }
+
+  .dots { position: relative; isolation: isolate; }
+  .dots::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(circle, var(--dot, #0a0b0e) 0 24%, transparent 27%) 0 0 / 26px 26px;
+    mask-image: radial-gradient(ellipse 75% 85% at 50% 50%, rgb(0 0 0 / 0.1) 35%, #000 100%);
+  }
+  /* On small boxes the dots stay in the corner, away from the words. */
+  .dots-corner::before { mask-image: radial-gradient(circle at 100% 0, #000, transparent 5rem); }
+  .khaki { background: #b3a87f; color: var(--type); }
+  .khaki:is(.tile, .card) { border-color: var(--cut); }
+  .khaki.card { box-shadow: 7px 7px 0 var(--cut); }
+  .black { background: #0a0b0e; color: var(--type); }
+
+  /* A slanted cut with a thick line under it. */
+  .slant { background: var(--cut); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5vw), 0 100%); }
+  .slant > div { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5vw - 9px), 0 calc(100% - 9px)); padding-bottom: 5vw; }
 
   .btn {
-    @apply inline-flex items-center justify-center rounded-full border-2 border-transparent px-7 py-3 text-center font-semibold transition-colors duration-300 active:scale-95 disabled:opacity-60;
+    @apply inline-flex items-center justify-center rounded-full border-[3px] border-edge px-7 py-3 text-center font-extrabold disabled:opacity-60;
+    box-shadow: 4px 4px 0 var(--shade);
+    transition: transform 0.12s, box-shadow 0.12s;
   }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shade); }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--shade); }
   .btn-primary { @apply bg-signal text-black hover:bg-signal-press; }
   .btn-primary:focus-visible { outline-color: var(--ink); }
-  .btn-outline { @apply border-ink text-ink hover:bg-ink/10; }
-  .btn-small { @apply px-4 py-1.5 text-sm; }
-
-  .mark {
-    /* Trimmed at the top so it does not cover letters that hang from the line above. */
-    background: linear-gradient(transparent 14%, var(--color-signal) 14%);
-    color: #000;
-    padding: 0 0.06em;
-    border-radius: 2px;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
+  .khaki .btn-primary { background: #0a0b0e; color: #ecefe8; box-shadow: 4px 4px 0 #ecefe8; }
+  .khaki .btn-primary:hover { box-shadow: 2px 2px 0 #ecefe8; }
+  .btn-outline { @apply bg-ground text-ink; }
+  .btn-small { @apply px-4 py-1 text-sm; box-shadow: 3px 3px 0 var(--shade); }
 
   .field { @apply block; }
   .field > span { @apply mb-2 block text-base font-semibold text-ink; }
   .field input, .field select, .field textarea {
-    @apply block w-full rounded-lg border border-line bg-ground px-4 py-3 text-base text-type placeholder:text-mute;
+    @apply block w-full rounded-2xl border-[3px] border-edge bg-panel px-4 py-3 text-base text-type placeholder:text-mute;
   }
   .field select {
     appearance: none;
     padding-right: 3rem;
-    background: var(--color-ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5e5e5' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 1.25rem;
+    background: var(--color-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5e5e5' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 1.25rem;
   }
-  .field :is(input, select, textarea):focus { outline: none; border-color: var(--color-signal); }
+  .field :is(input, select, textarea):focus { outline: none; box-shadow: 4px 4px 0 var(--color-signal); }
   .field [aria-invalid="true"] { border-color: var(--color-error); }
 
-  .jigsaw {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: url("/jigsaw.svg") 0 0 / 192px;
-    filter: invert(1);
-    opacity: 0.035;
-  }
   @media (prefers-color-scheme: light) {
-    .jigsaw { filter: none; opacity: 0.05; }
     .field select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     }
   }
 
-  /* The pieces arrive one by one. The last waits, tilted, and drops in on hover. */
-  .piece { animation: arrive 0.5s ease-out backwards; }
-  .piece-last { transform: translate(24px, 26px) rotate(6deg); transition: transform 0.3s ease-out; }
-  .puzzle:hover .piece-last { transform: none; }
+  /* The pieces arrive one by one. The last waits, tilted, then drops in. */
+  .piece { animation: arrive 0.45s ease-out backwards; }
+  .piece-last { animation: drop 2s 0.6s ease-in-out backwards; }
+  .click { animation: click 0.3s 2.5s cubic-bezier(0.3, 1.8, 0.6, 1) backwards; transform-box: fill-box; transform-origin: center; }
+
+  .certificate h1 { @apply font-serif font-normal; letter-spacing: 0; line-height: 1.2; }
 }
 
 @keyframes arrive { from { opacity: 0; transform: translate(36px, -28px) rotate(8deg); } }
+@keyframes drop {
+  0% { opacity: 0; transform: translate(60px, 60px) rotate(14deg); }
+  25%, 82% { opacity: 1; transform: translate(26px, 28px) rotate(7deg); }
+}
+@keyframes click { from { opacity: 0; transform: scale(0.3); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -154,6 +210,7 @@
 
 /* The printed certificate is the Day version: black on paper. */
 @media print {
+  main::before { display: none; }
   @page { size: A4 landscape; margin: 12mm; }
   html { color-scheme: light; }
   body { background: #fff; }

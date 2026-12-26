@@ -50,8 +50,8 @@ export function ApplyForm({ open, plans, chosen }: Props) {
           <legend className="mb-2 text-base font-semibold text-ink">How you want to pay</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {plans.map((plan) => (
-              <label key={plan.value} className="flex cursor-pointer gap-3 rounded-lg border border-line p-4 has-checked:border-ink has-checked:bg-panel">
-                <input type="radio" name="plan" value={plan.value} defaultChecked={plan.value === chosen} className="mt-1.5 size-4 shrink-0 accent-white" />
+              <label key={plan.value} className="flex cursor-pointer gap-3 rounded-2xl border-[3px] border-edge bg-panel p-4 has-checked:bg-signal has-checked:text-black has-checked:[--ink:#0a0b0e]">
+                <input type="radio" name="plan" value={plan.value} defaultChecked={plan.value === chosen} className="mt-1.5 size-4 shrink-0 accent-black" />
                 <span>
                   <span className="block font-bold text-ink">{plan.price}</span>
                   <span className="block text-base">{plan.note}</span>

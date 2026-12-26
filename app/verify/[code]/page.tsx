@@ -74,7 +74,7 @@ export default async function CertificatePage({ params }: Props) {
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6.5" /></svg>
         Valid and verified
       </p>
-      <article className="certificate rounded-2xl border-2 border-ink bg-ground px-6 py-12 text-center md:px-16">
+      <article className="certificate rounded-3xl border-4 border-edge bg-panel print:border-2 px-6 py-12 text-center md:px-16">
         <Logo className="text-4xl" />
         <p className="mt-8">This certifies that</p>
         <h1 className="mt-1 text-4xl md:text-5xl">{found.student_name}</h1>

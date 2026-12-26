@@ -42,14 +42,14 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
           We use these details only to answer you. <Link href="/privacy" className="link">Privacy</Link>
         </p>
       </div>
-      <aside className="h-fit lg:pt-4">
+      <aside className="card h-fit">
         {facts && (
           <>
             <h2 className="text-2xl">{cohort.name}</h2>
             <dl className="mt-5 border-t border-line">
               {facts.map(([term, value]) => (
                 <div key={term} className="flex justify-between gap-4 border-b border-line py-3">
-                  <dt>{term}</dt><dd className="text-right font-semibold text-ink">{value}</dd>
+                  <dt>{term}</dt><dd className="text-right font-semibold whitespace-nowrap text-ink">{value}</dd>
                 </div>
               ))}
             </dl>

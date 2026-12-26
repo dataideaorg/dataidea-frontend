@@ -24,10 +24,10 @@ const PIECES = [
 export function Puzzle() {
   return (
     <svg
-      viewBox="-4 -4 508 572"
-      className="puzzle mx-auto overflow-visible w-full max-w-[21rem] sm:max-w-md lg:max-w-none"
+      viewBox="-4 -4 508 590"
+      className="mx-auto overflow-visible w-full max-w-[21rem] sm:max-w-md lg:max-w-none"
       role="img"
-      aria-label="A jigsaw of the 12 weeks: Python, Git and GitHub, data and charts, building with AI, machine learning. The last piece, your project, is about to drop into place."
+      aria-label="A jigsaw of the 12 weeks: Python, Git and GitHub, data and charts, building with AI, machine learning. The last piece, your project, drops into place with a click."
     >
       {PIECES.map(({ title, weeks, sides: [top, right, bottom, left] }, i) => {
         const [x, y] = [(i % 2) * W, Math.floor(i / 2) * H];
@@ -40,20 +40,23 @@ export function Puzzle() {
             <g className={last ? "piece piece-last" : "piece"} style={{ animationDelay: `${i * 0.13}s` }}>
               <path
                 d={`M0 0${side(W, 0, top)}${side(0, H, right)}${side(-W, 0, bottom)}${side(0, -H, left)}z`}
-                className={last ? "fill-ink stroke-ground" : "fill-panel stroke-dim"}
-                strokeWidth={last ? 5 : 2}
+                className={`stroke-edge ${last ? "fill-ink" : "fill-ground"}`}
+                strokeWidth="6"
                 strokeLinejoin="round"
               />
               <text textAnchor="middle" className={last ? "fill-ground" : "fill-ink"}>
                 {title.map((line, n) => (
-                  <tspan key={line} x={middle} y={first + n * 29} className="font-serif" fontSize="28">{line}</tspan>
+                  <tspan key={line} x={middle} y={first + n * 29} className="font-black" letterSpacing="-0.8" fontSize="28">{line}</tspan>
                 ))}
-                <tspan x={middle} y={first + title.length * 29} fontSize="17" className={last ? "" : "fill-type"}>{weeks}</tspan>
+                <tspan x={middle} y={first + title.length * 29} fontSize="18" className="font-serif italic">{weeks}</tspan>
               </text>
             </g>
           </g>
         );
       })}
+      <g className="click">
+        <text transform="translate(392 545) rotate(-7)" textAnchor="middle" fontSize="76" letterSpacing="1" strokeWidth="16" strokeLinejoin="round" className="fill-signal stroke-edge font-black [paint-order:stroke]" aria-hidden>CLICK!</text>
+      </g>
     </svg>
   );
 }
