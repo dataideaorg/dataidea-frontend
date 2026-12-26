@@ -12,7 +12,7 @@
   --panel: #1c1c1c;
   --hover: #262626;
   --line: #2e2e2e;
-  --wash: #152726;
+  --wash: #25231a;
   --mute: #8a8a8a;
   --type: #e5e5e5;
   --ink: #fff;
@@ -27,11 +27,11 @@
     --panel: #f7f7f7;
     --hover: #efefef;
     --line: #e6e6e6;
-    --wash: #e7fffd;
+    --wash: #f6f3e9;
     --mute: #595959;
     --type: #1a1a1a;
     --ink: #000;
-    --link: #005c57;
+    --link: #5f5632;
     --dim: #c8c8c8;
     --error: #b3261e;
     color-scheme: light;
@@ -42,8 +42,8 @@
   --color-*: initial;
   --color-white: #fff;
   --color-black: #000;
-  --color-signal: #67fff0;
-  --color-signal-press: #3ad9cc;
+  --color-signal: #b3a87f;
+  --color-signal-press: #9c9069;
   --color-ground: var(--ground);
   --color-panel: var(--panel);
   --color-hover: var(--hover);
