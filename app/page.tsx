@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { Rainfall } from "@/components/Rainfall";
 import { getSite, longDate, pricing, ugx, whatsapp } from "@/lib/site";
 
 export const revalidate = 300;
@@ -69,16 +68,16 @@ export default async function Home() {
     <>
       <section className="relative overflow-hidden">
         <div className="jigsaw" />
-        <div className="wrap relative grid items-center gap-12 py-12 md:py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <div>
+        <div className="wrap relative py-16 text-center md:py-28">
+          <div className="mx-auto max-w-3xl">
             <p className="pill">{cohort ? `Next cohort starts ${longDate(cohort.start_date)}` : "Next cohort dates coming soon"}</p>
             <h1 className="mt-6 text-4xl sm:text-5xl xl:text-6xl">
               Programming for <span className="mark">data science</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg md:text-xl">
+            <p className="mx-auto mt-6 max-w-xl text-lg md:text-xl">
               Go from your first line of Python to a finished data project in 12 weeks, in live online classes with feedback on your work.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/apply" className="btn btn-primary">{apply}</Link>
               <a href={ask} className="btn btn-outline">Ask on WhatsApp</a>
             </div>
@@ -89,7 +88,6 @@ export default async function Home() {
               </p>
             )}
           </div>
-          <Rainfall />
         </div>
       </section>
 
