@@ -53,7 +53,7 @@ export function Student({ signInFailed }: { signInFailed: boolean }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-4xl md:text-5xl">{name}</h1>
         <button
-          className="link text-base"
+          className="link bg-ground px-1 text-base"
           onClick={() => signOut().then(() => setView({ at: "signedOut" })).catch(() => setProblem("We could not sign you out. Try again."))}
         >
           Sign out
@@ -75,7 +75,7 @@ export function Student({ signInFailed }: { signInFailed: boolean }) {
                 <p className="text-base">{e.status_label}. Joined {longDate(e.enrolled_date)}.</p>
               </div>
               <div className="flex flex-wrap items-center gap-5">
-                {e.learn_url && <a href={e.learn_url} className="link text-base">Study notes</a>}
+                {e.learn_url && <a href={e.learn_url} className="link bg-ground px-1 text-base">Study notes</a>}
                 {e.certificate && <CertificateLink certificate={e.certificate} />}
               </div>
             </li>
